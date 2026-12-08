@@ -126,9 +126,9 @@ The examiner marked every requirement as achieved, and liked the theme with the 
 
 **Not from the feedback.** To see the next image, the reader had to close the modal and click a new one.
 
-**Solution:** The modal has previous and next buttons, arrow key support and a counter such as "3 / 6". They are only shown when the post has more than one image. The modal shows the full-size file and has dialog semantics.
+**Solution:** The modal has previous and next buttons, arrow key support, swipe on touch screens and a counter such as "3 / 6". They are only shown when the post has more than one image. The modal shows the full-size file and has dialog semantics.
 
-[Commit c5b16f0](https://github.com/stiansame/project-exam-1-stiansame/commit/c5b16f0) · [Commit c66c573](https://github.com/stiansame/project-exam-1-stiansame/commit/c66c573)
+[Commit c5b16f0](https://github.com/stiansame/project-exam-1-stiansame/commit/c5b16f0) · [Commit c66c573](https://github.com/stiansame/project-exam-1-stiansame/commit/c66c573) · [Commit f0a0b22](https://github.com/stiansame/project-exam-1-stiansame/commit/f0a0b22)
 
 ### Bug fix: no blog list fetch on the post page
 
