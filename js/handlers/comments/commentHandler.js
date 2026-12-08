@@ -26,8 +26,8 @@ export function createReplyForm(postId, parentCommentId) {
       <input type="text" name="author_name" placeholder="Your Name" aria-label="Your name" autocomplete="name" required>
       <input type="email" name="author_email" placeholder="Your Email" aria-label="Your email" autocomplete="email" required>
       <textarea name="content" placeholder="Your Reply" aria-label="Your reply" required></textarea>
-      <button type="submit" aria-label="Post reply"><svg class="icon-svg fa-paper-plane" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.1 260.2c-22.6 12.9-20.5 47.3 3.6 57.3L160 376l0 103.3c0 18.1 14.6 32.7 32.7 32.7c9.7 0 18.9-4.3 25.1-11.8l62-74.3 123.9 51.6c18.9 7.9 40.8-4.5 43.9-24.7l64-416c1.9-12.1-3.4-24.3-13.5-31.2s-23.3-7.5-34-1.4l-448 256zm52.1 25.5L409.7 90.6 190.1 336l1.2 1L68.2 285.7zM403.3 425.4L236.7 355.9 450.8 116.6 403.3 425.4z"/></svg></button>
-      <button type="button" class="cancel-reply" aria-label="Cancel reply"><svg class="icon-svg fa-xmark" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button>
+      <button type="submit" aria-label="Post reply"><svg class="icon-svg fa-paper-plane" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="/images/icons.svg#icon-paper-plane"></use></svg></button>
+      <button type="button" class="cancel-reply" aria-label="Cancel reply"><svg class="icon-svg fa-xmark" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><use href="/images/icons.svg#icon-xmark"></use></svg></button>
     </form>
   `;
 }
