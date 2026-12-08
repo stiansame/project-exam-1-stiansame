@@ -494,3 +494,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    limitations under the License.
 
 
+===== Font Awesome Free (icons) =====
+
+The inline SVG icons in the HTML and JS files (bars, x, xmark, up-long,
+paper-plane, facebook-f, snapchat, instagram, youtube) are from
+Font Awesome Free 6.7.2 by Fonticons, Inc. (https://fontawesome.com).
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)

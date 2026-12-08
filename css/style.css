@@ -12,6 +12,13 @@
 
 /* universal */
 
+/* Inline Font Awesome icons, sized like the old icon font */
+.icon-svg {
+    width: auto;
+    height: 1em;
+    vertical-align: -0.125em;
+}
+
 *,
 *::after,
 *::before {
@@ -155,11 +162,11 @@ nav ul {
     transition: opacity 0.25s ease-in-out 0.25s;
 }
 
-.nav-toggle:checked~.nav-toggle-label i:last-child {
+.nav-toggle:checked~.nav-toggle-label svg:last-of-type {
     display: block;
 }
 
-.nav-toggle:checked~.nav-toggle-label i:first-child {
+.nav-toggle:checked~.nav-toggle-label svg:first-of-type {
     display: none;
 }
 
@@ -179,7 +186,7 @@ nav ul {
     cursor: pointer;
 }
 
-.nav-toggle-label i:last-child {
+.nav-toggle-label svg:last-of-type {
     display: none;
 }
 
