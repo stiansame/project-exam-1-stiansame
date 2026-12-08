@@ -150,6 +150,4 @@ Lighthouse (mobile, median of 3 runs) and WAVE, on the graded site and on the im
 
 Personal school project, so contributions are not wanted. Feel free to clone the repo, but please work in your own branch and do not merge into this one.
 
-## 📬 Contact
 
-[My LinkedIn page](https://www.linkedin.com) · [My Facebook page](https://www.facebook.com/stian.a.rostad)
