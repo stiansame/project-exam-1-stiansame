@@ -11,7 +11,7 @@ export function buildCommentHTML(comment, postId) {
 
   return `
     <div class="blogAuthor">
-      <img class="avatar" src="${comment.author_avatar_urls[24]}">
+      <img class="avatar" src="${comment.author_avatar_urls[24]}" width="24" height="24" alt="">
       <p><strong>${comment.author_name}</strong> | ${formattedDate}</p>
     <button class="reply-btn" data-comment-id="${comment.id}" data-post-id="${postId}">Reply</button>
       </div>
@@ -26,8 +26,8 @@ export function createReplyForm(postId, parentCommentId) {
       <input type="text" name="author_name" placeholder="Your Name" aria-label="Your name" autocomplete="name" required>
       <input type="email" name="author_email" placeholder="Your Email" aria-label="Your email" autocomplete="email" required>
       <textarea name="content" placeholder="Your Reply" aria-label="Your reply" required></textarea>
-      <button type="submit" aria-label="Post reply"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></button>
-      <button type="button" class="cancel-reply" aria-label="Cancel reply"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button type="submit" aria-label="Post reply"><svg class="icon-svg fa-paper-plane" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="/images/icons.svg#icon-paper-plane"></use></svg></button>
+      <button type="button" class="cancel-reply" aria-label="Cancel reply"><svg class="icon-svg fa-xmark" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><use href="/images/icons.svg#icon-xmark"></use></svg></button>
     </form>
   `;
 }

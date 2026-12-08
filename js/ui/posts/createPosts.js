@@ -79,6 +79,8 @@ export function createPosts(
     avatar.className = "bloglistAvatar";
     avatar.src = blog._embedded.author[0].avatar_urls[24];
     avatar.alt = "";
+    avatar.width = 24;
+    avatar.height = 24;
 
     const authorName = document.createElement("b");
     authorName.textContent = blog._embedded.author[0].name;

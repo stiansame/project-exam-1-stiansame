@@ -1,5 +1,7 @@
 .hero-slider {
     position: relative;
+    /* Reserve the space the slides fill in after the API call (text wraps more on narrow screens) */
+    min-height: max(300px, 800px - 100vw);
     width: 100%;
     overflow: hidden;
     border-radius: 10px;
