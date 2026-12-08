@@ -11,7 +11,7 @@ export function buildCommentHTML(comment, postId) {
 
   return `
     <div class="blogAuthor">
-      <img class="avatar" src="${comment.author_avatar_urls[24]}" width="24" height="24" alt="">
+      <img class="avatar" src="${comment.author_avatar_urls[48]}" width="24" height="24" alt="">
       <p><strong>${comment.author_name}</strong> | ${formattedDate}</p>
     <button class="reply-btn" data-comment-id="${comment.id}" data-post-id="${postId}">Reply</button>
       </div>
