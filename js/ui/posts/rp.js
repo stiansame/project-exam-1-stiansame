@@ -6,7 +6,7 @@ import {
   setupMainCommentFormListener,
 } from "../../handlers/comments/commentHandler.js";
 import { renderPost } from "./postRenderer.js";
-import { createMessage } from "../message.js";
+import { renderError } from "../message.js";
 
 async function initializeBlogPost() {
   const postId = getPostIdFromUrl();
@@ -25,10 +25,17 @@ async function initializeBlogPost() {
     setupMainCommentFormListener(postId);
   } catch (error) {
     console.error("Error initializing blog post:", error);
-    document.getElementById("postContainer").innerHTML = createMessage();
+    renderError(
+      document.getElementById("postContainer"),
+      error,
+      "Oopsi! This post could not be loaded."
+    );
     document.title = "Aaaii papi - Something went wrong!";
-    document.getElementById("commentsContainer").innerHTML =
-      "<p>Failed to load comments.</p>";
+    renderError(
+      document.getElementById("commentsContainer"),
+      error,
+      "Failed to load comments."
+    );
   }
 }
 

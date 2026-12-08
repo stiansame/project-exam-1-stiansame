@@ -2,6 +2,7 @@
 import { blogListUrl } from "../../constants/apiUrls.js";
 import { getBlogListContainer } from "../../constants/containers.js";
 import { createPosts } from "./createPosts.js";
+import { renderError } from "../message.js";
 
 export async function filterAndDisplayPosts(categoryName) {
   const blogListContainer = getBlogListContainer();
@@ -9,6 +10,9 @@ export async function filterAndDisplayPosts(categoryName) {
   try {
     // Fetch all posts
     const response = await fetch(blogListUrl);
+    if (!response.ok) {
+      throw new Error(`Could not load posts (HTTP ${response.status}).`);
+    }
     const posts = await response.json();
 
     // Filter posts by selected category
@@ -29,10 +33,18 @@ export async function filterAndDisplayPosts(categoryName) {
 
     createPosts(filteredPosts);
   } catch (error) {
-    blogListContainer.innerHTML = `
-      <div class="error">
-        <p>Error loading posts for category "${categoryName}"</p>
-        <a href="/blog/" class="back-link">View all posts</a>
-      </div>`;
+    console.error("Error filtering posts:", error);
+    const box = renderError(
+      blogListContainer,
+      error,
+      `Error loading posts for category "${categoryName}"`
+    );
+    if (box) {
+      const backLink = document.createElement("a");
+      backLink.href = "/blog/";
+      backLink.className = "back-link";
+      backLink.textContent = "View all posts";
+      box.append(backLink);
+    }
   }
 }

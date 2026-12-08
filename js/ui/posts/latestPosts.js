@@ -1,10 +1,13 @@
-import { message } from "../../script.js";
 import { postsUrl } from "../../constants/apiUrls.js";
+import { renderError } from "../message.js";
 
 //call API to get blogs
 export async function latestPosts() {
   try {
     const response = await fetch(postsUrl + "?per_page=4");
+    if (!response.ok) {
+      throw new Error(`Could not load the latest posts (HTTP ${response.status}).`);
+    }
     const postList = await response.json();
 
     //CREATE DIV
@@ -30,6 +33,13 @@ export async function latestPosts() {
       sideBar.appendChild(lastPostContainer);
     });
   } catch (error) {
-    document.getElementsByClassName("sidebar").innerHTML = message;
+    // The sidebar also holds the categories, so add the message instead of replacing them
+    console.error("Error loading latest posts:", error);
+    const sideBar = document.querySelector(".sidebar");
+    if (sideBar) {
+      const holder = document.createElement("div");
+      sideBar.appendChild(holder);
+      renderError(holder, error, "Could not load the latest posts.");
+    }
   }
 }
