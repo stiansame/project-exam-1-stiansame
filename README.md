@@ -134,7 +134,7 @@ The examiner marked every requirement as achieved, and liked the theme with the 
 
 **Not from the feedback.** After the other improvements, Lighthouse still gave the home page only 67 for performance. The Font Awesome kit blocked rendering, the stylesheets loaded each other through a chain of `@import`, the post page jumped when the post loaded, and the images were larger than they are shown.
 
-**Solution:** The icons are one SVG sprite used with `<use>` instead of the Font Awesome kit. Every stylesheet has its own link tag, Hotjar loads after the page, the images are WebP with `sizes` and lazy loading, and `_headers` lets the browser cache fonts, icons and images. The header logo and the post keep their space while they load, so nothing shifts. Compared with the graded site, performance went from 68 to 94 on the home page, 70 to 93 on a post and 76 to 97 on contact.
+**Solution:** The icons are one SVG sprite used with `<use>` instead of the Font Awesome kit. Every stylesheet has its own link tag, Hotjar loads after the page, the images are WebP with `sizes` and lazy loading, and `_headers` lets the browser cache fonts, icons and images. The header logo and the post keep their space while they load, so nothing shifts. Compared with the graded site, performance went from 68 to 96 on the home page, 70 to 90 on a post and 76 to 97 on contact.
 
 [Commit 6de5e00](https://github.com/stiansame/project-exam-1-stiansame/commit/6de5e00)
 
@@ -150,8 +150,8 @@ Lighthouse (mobile, median of 3 runs) and WAVE, on the graded site and on the im
 
 | Page    | Before: P / A / BP / SEO | Before: WAVE errors | After: P / A / BP / SEO | After: WAVE errors |
 | ------- | ------------------------ | ------------------- | ----------------------- | ------------------ |
-| Home    | 68 / 87 / 77 / 100       | 7                   | 94 / 100 / 81 / 100     | 0                  |
-| Post    | 70 / 71 / 77 / 91        | 11                  | 93 / 100 / 77 / 100     | 0                  |
+| Home    | 68 / 87 / 77 / 100       | 7                   | 96 / 100 / 81 / 100     | 0                  |
+| Post    | 70 / 71 / 77 / 91        | 11                  | 90 / 100 / 81 / 100     | 0                  |
 | Contact | 76 / 79 / 81 / 100       | 13                  | 97 / 100 / 81 / 100     | 0                  |
 
 ## 🤝 Contributing
