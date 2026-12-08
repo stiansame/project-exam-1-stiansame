@@ -2,6 +2,7 @@ import { collectImagesToContainer } from "./imageCollector.js";
 import { placeImageContainerRandomly } from "./imageRandomizer.js";
 import { setupImageModal } from "./setupImageModal.js";
 import { snapToRuling } from "./snapToRuling.js";
+import { readingTime } from "../../utils/readingTime.js";
 
 export function renderPost(postData, postId) {
   const { title, content, categories, date, author } = postData;
@@ -21,8 +22,9 @@ export function renderPost(postData, postId) {
       <div class="postContent">${content}</div>
       <div class="blogAuthor">
         <img class="avatar" src="${author.avatar}" alt=""> 
-        <b>${author.name}</b> | 
-        <div>${date}</div>
+        <b>${author.name}</b>
+        <span class="metaSep" aria-hidden="true">|</span>
+        <div class="postDate">${date}<span class="readingTime">${readingTime(content)} min read</span></div>
       </div>
     </div>
   `;
