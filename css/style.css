@@ -122,6 +122,24 @@ nav ul {
     z-index: 2;
 }
 
+/* Error and info messages from renderError / createMessage */
+.message {
+    margin: 1rem auto;
+    padding: 1rem 1.25rem;
+    max-width: 40rem;
+    border: 2px solid #b00020;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #b00020;
+    font-weight: 700;
+}
+
+.message .message-detail {
+    margin-top: .5rem;
+    color: #333;
+    font-weight: 400;
+}
+
 /* Text for screen readers only, hidden visually */
 .sr-only {
     position: absolute;

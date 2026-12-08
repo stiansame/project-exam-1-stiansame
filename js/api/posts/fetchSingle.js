@@ -6,7 +6,7 @@ export async function fetchPostData(postId) {
   try {
     const response = await fetch(finalUrl);
     if (!response.ok) {
-      throw new Error("Failed to fetch post data");
+      throw new Error(`Could not load the post (HTTP ${response.status}).`);
     }
     return await response.json();
   } catch (error) {

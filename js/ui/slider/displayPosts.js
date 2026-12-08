@@ -3,6 +3,7 @@ import {
   startSlider,
 } from "../../handlers/slider/sliderHelpers.js";
 import { fetchPosts } from "../../api/posts/fetchPosts.js";
+import { renderError } from "../message.js";
 
 export const slider = document.querySelector(".slider");
 
@@ -53,5 +54,7 @@ export async function displayPosts() {
     startSlider();
   } catch (error) {
     console.error("Error displaying posts:", error);
+    loaderRemove();
+    renderError(slider, error, "Could not load the latest posts.");
   }
 }
