@@ -15,7 +15,7 @@ export function formatPostData(postDetails) {
     date: formatDate,
     author: {
       name: postDetails._embedded.author[0].name,
-      avatar: postDetails._embedded.author[0].avatar_urls[24],
+      avatar: postDetails._embedded.author[0].avatar_urls[48],
     },
   };
 }
