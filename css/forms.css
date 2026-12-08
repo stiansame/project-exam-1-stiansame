@@ -48,6 +48,53 @@ input:focus {
     caret-color: black;
 }
 
+/* Visible focus for keyboard users */
+textarea:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
+}
+
+#contactForm label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+#contactForm label .hint {
+    font-weight: 400;
+    font-size: .9em;
+}
+
+/* Error messages: dark red with a warning sign, so they stand out from the pink design */
+#contactForm .error {
+    display: block;
+    color: #b00020;
+    font-weight: 700;
+}
+
+#contactForm .error:not(:empty)::before {
+    content: "⚠ ";
+}
+
+#contactForm [aria-invalid="true"] {
+    border-color: #b00020;
+}
+
+#formMessage {
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+#formMessage.success {
+    color: #1b5e20;
+}
+
+#formMessage.failure {
+    color: #b00020;
+}
+
 button {
     background-color: fuchsia;
     transition: transform 0.3s ease-in-out;

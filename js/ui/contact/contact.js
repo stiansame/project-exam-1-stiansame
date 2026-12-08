@@ -9,11 +9,15 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  // Helper function to show error
+  // The input that an error message (e.g. "nameError") belongs to.
+  const fieldFor = (errorId) => document.getElementById(errorId.replace("Error", ""));
+
+  // Helper function to show error, and mark the field as invalid for screen readers
   const showError = (elementId, message) => {
     const errorElement = document.getElementById(elementId);
     if (errorElement) {
-      errorElement.innerText = message;
+      errorElement.textContent = message;
+      fieldFor(elementId)?.setAttribute("aria-invalid", "true");
     } else {
       console.error(`Error element ${elementId} not found`);
     }
@@ -23,25 +27,32 @@ document.addEventListener("DOMContentLoaded", function () {
   const clearError = (elementId) => {
     const errorElement = document.getElementById(elementId);
     if (errorElement) {
-      errorElement.innerText = "";
+      errorElement.textContent = "";
+      fieldFor(elementId)?.removeAttribute("aria-invalid");
     }
   };
 
-  // Helper function to clear form message
-  const clearFormMessage = () => {
+  // Show a status message under the buttons: "success", "failure" or "" to hide it
+  const showFormMessage = (text, type = "") => {
     const formMessage = document.getElementById("formMessage");
     if (formMessage) {
-      formMessage.innerText = "";
+      formMessage.textContent = text;
+      formMessage.className = type;
     }
   };
 
-  // Clear form function
-  const clearFormData = () => {
+  // Empty the fields and remove the error messages
+  const resetFields = () => {
     contactForm.reset();
     ["nameError", "emailError", "subjectError", "messageError"].forEach(
       clearError
     );
-    clearFormMessage();
+  };
+
+  // Clear form function: fields, errors and status message
+  const clearFormData = () => {
+    resetFields();
+    showFormMessage("");
   };
 
   // Add clear button event listener
@@ -55,10 +66,11 @@ document.addEventListener("DOMContentLoaded", function () {
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault(); // Prevent the default form submission
 
-    // Clear all previous errors
+    // Clear all previous errors and any earlier status message
     ["nameError", "emailError", "subjectError", "messageError"].forEach(
       clearError
     );
+    showFormMessage("");
 
     // Get and validate form inputs
     const formData = {
@@ -109,7 +121,13 @@ document.addEventListener("DOMContentLoaded", function () {
       isValid = false;
     }
 
-    if (!isValid) return;
+    if (!isValid) {
+      // All errors are shown at once; move focus to the first field that needs fixing
+      contactForm.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
+
+    showFormMessage("Sending…");
 
     // Submit data via fetch API
     fetch("https://stianrostad.no/wordpress/wp-json/contact-form/v1/submit", {
@@ -120,25 +138,15 @@ document.addEventListener("DOMContentLoaded", function () {
       body: JSON.stringify(formData),
     })
       .then((response) => {
-        const formMessage = document.getElementById("formMessage");
-        if (!formMessage) {
-          throw new Error("Form message element not found");
-        }
-
-        if (response.ok) {
-          formMessage.innerText = "Thank you! Your message has been sent.";
-          formMessage.style.color = "green";
-          clearFormData();
-        } else {
+        if (!response.ok) {
           throw new Error("Network response was not ok.");
         }
+        // Empty the fields first, then show the message, so the confirmation stays visible
+        resetFields();
+        showFormMessage("Thank you! Your message has been sent.", "success");
       })
       .catch((error) => {
-        const formMessage = document.getElementById("formMessage");
-        if (formMessage) {
-          formMessage.innerText = "There was a problem sending your message.";
-          formMessage.style.color = "red";
-        }
+        showFormMessage("There was a problem sending your message. Please try again.", "failure");
         console.error("Error:", error);
       });
   });

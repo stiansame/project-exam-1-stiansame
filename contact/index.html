@@ -97,22 +97,26 @@
             <div class="contactFormWrapper">
                 <div class="contactFormContainer">
                     <h2><strong>If you need to contact me...</strong></h2>
-                    <form id="contactForm">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    <form id="contactForm" novalidate>
+                        <label for="name">Name <span class="hint">(more than 5 characters)</span></label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" aria-describedby="nameError" required>
                         <span class="error" id="nameError"></span><br>
 
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Your Email" autocomplete="email" aria-describedby="emailError" required>
                         <span class="error" id="emailError"></span><br>
 
-                        <input type="text" id="subject" name="subject" placeholder="Your subject" required>
+                        <label for="subject">Subject <span class="hint">(more than 15 characters)</span></label>
+                        <input type="text" id="subject" name="subject" placeholder="Your subject" aria-describedby="subjectError" required>
                         <span class="error" id="subjectError"></span><br>
 
-                        <textarea id="message" name="message" placeholder="Your message" required></textarea>
+                        <label for="message">Message <span class="hint">(more than 25 characters)</span></label>
+                        <textarea id="message" name="message" placeholder="Your message" aria-describedby="messageError" required></textarea>
                         <span class="error" id="messageError"></span><br>
 
-                        <button type="submit"><i class="fa-regular fa-paper-plane"></i></button>
-                        <button type="button" id="clearForm"><i class="fa-solid fa-xmark"></i></button>
-                        <div id="formMessage"></div>
+                        <button type="submit" aria-label="Send message"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></button>
+                        <button type="button" id="clearForm" aria-label="Clear form"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                        <div id="formMessage" role="status" aria-live="polite"></div>
                     </form>
                 </div>
             </div>
