@@ -362,6 +362,15 @@ header {
     grid-area: 2/1/3/3;
 }
 
+/* While the post loads, keep the space it will fill, so the comments and the sidebar do not jump */
+#postContainer:has(> #loaderPost) {
+    min-height: 100vh;
+}
+
+#loaderPost {
+    margin-inline: auto;
+}
+
 .reply-form,
 .comment {
     border-top-left-radius: 255px 15px;
@@ -813,6 +822,21 @@ footer {
 
     #singlePost {
         grid-area: 1/2/2/3;
+        --wait-categories: 0rem;
+        --wait-latest: 0rem;
+    }
+
+    /* Keep the comment form in place while the categories and latest posts load above it */
+    #singlePost:not(:has(#categoriesContainer)) {
+        --wait-categories: 22rem;
+    }
+
+    #singlePost:not(:has(#lastPostContainer, .latestPostsError)) {
+        --wait-latest: 27rem;
+    }
+
+    #singlePost #postCommentContainerWrapper {
+        margin-top: calc(var(--wait-categories) + var(--wait-latest));
     }
 
 

@@ -38,6 +38,7 @@ export async function latestPosts() {
     const sideBar = document.querySelector(".sidebar");
     if (sideBar) {
       const holder = document.createElement("div");
+      holder.className = "latestPostsError";
       sideBar.appendChild(holder);
       renderError(holder, error, "Could not load the latest posts.");
     }
