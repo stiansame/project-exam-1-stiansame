@@ -27,3 +27,63 @@
     object-fit: contain;
     border-radius: 10px;
 }
+
+/* Previous / next buttons and image counter */
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modal-content img {
+    max-height: calc(90vh - 2.5rem);
+}
+
+.modal-counter {
+    color: #fff;
+    font-family: "Roboto Condensed", sans-serif;
+}
+
+.modal-nav {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 1rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #6b0057;
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-nav:hover,
+.modal-nav:focus-visible {
+    background: var(--accent-color);
+    color: #fff;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.modal-nav[hidden] {
+    display: none;
+}
+
+@media screen and (max-width: 600px) {
+    .modal-nav {
+        position: absolute;
+        bottom: 1.5rem;
+    }
+
+    .modal-prev {
+        left: 1rem;
+    }
+
+    .modal-next {
+        right: 1rem;
+    }
+}
