@@ -30,6 +30,7 @@
 
 /* Previous / next buttons and image counter */
 .modal-content {
+    touch-action: pan-y pinch-zoom; /* horizontal swipes go to the modal, not the browser */
     display: flex;
     flex-direction: column;
     align-items: center;
