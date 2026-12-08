@@ -81,6 +81,8 @@
 
 .blog .avatar,
 .shortBlog .bloglistAvatar {
+    /* width: auto keeps the square avatar square when max-height shrinks it below its width attribute */
+    width: auto;
     max-height: var(--line);
 }
 /* Meta line: avatar, author | date · reading time. Date and reading time wrap together. */
