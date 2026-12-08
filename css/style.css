@@ -216,6 +216,8 @@ nav .nav-item:hover {
 }
 
 .logo img {
+    width: auto;
+    height: auto;
     max-height: 8rem;
     min-height: 3rem;
     border-radius: 50%;
@@ -607,6 +609,7 @@ footer {
         margin: -1rem -1rem 0;
         object-fit: cover;
         aspect-ratio: 1/1;
+        height: auto;
     }
 }
 
