@@ -45,7 +45,7 @@ export function processComments(comments, container, postId) {
 
   // First pass: create comment elements without replies
   comments.forEach((comment) => {
-    const commentElement = document.createElement("div");
+    const commentElement = document.createElement("article");
     commentElement.classList.add("comment");
     commentElement.id = `comment-${comment.id}`;
     commentElement.dataset.commentId = comment.id;
