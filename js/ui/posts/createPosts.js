@@ -19,7 +19,7 @@ export function createPosts(
     });
     const formatDate = dateTimeFormatter.format(date);
 
-    const shortBlog = document.createElement("div");
+    const shortBlog = document.createElement("article");
     shortBlog.className = "shortBlog";
 
     // Create and append the blog image link

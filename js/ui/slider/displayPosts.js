@@ -18,7 +18,7 @@ export async function displayPosts() {
     loaderRemove();
 
     posts.slice(0, 4).forEach((post, index) => {
-      const slide = document.createElement("div");
+      const slide = document.createElement("article");
       slide.classList.add("slide");
 
       const imageSection = document.createElement("div");
