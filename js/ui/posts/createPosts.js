@@ -64,7 +64,8 @@ export function createPosts(
     const excerptDiv = document.createElement("div");
     excerptDiv.className = "blogListExcerpt";
 
-    const excerpt = document.createElement("p");
+    // WordPress wraps the excerpt in its own <p>, so a div avoids a nested paragraph
+    const excerpt = document.createElement("div");
     excerpt.innerHTML = blog.excerpt.rendered;
 
     excerptDiv.appendChild(excerpt);

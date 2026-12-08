@@ -1,6 +1,7 @@
 /**
  * Opens the post images in a modal. With more than one image, the reader can
- * step between them with the ‹ › buttons or the arrow keys without closing the modal.
+ * step between them with the ‹ › buttons, the arrow keys or a swipe, without closing the modal.
+ * The images slide in and out, unless the reader prefers reduced motion.
  */
 export function setupImageModal() {
 	const postContainer = document.querySelector(".blog");
@@ -23,8 +24,99 @@ export function setupImageModal() {
 		}
 	});
 
-	prevButton.addEventListener("click", () => showImage(currentIndex - 1));
-	nextButton.addEventListener("click", () => showImage(currentIndex + 1));
+	prevButton.addEventListener("click", () => slideBy(-1));
+	nextButton.addEventListener("click", () => slideBy(1));
+
+	// Swipe: the image follows the finger, and a long enough swipe slides in the next or previous image
+	const SWIPE_DISTANCE = 50;
+	const SLIDE_MS = 220;
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	let touchStartX = 0;
+	let touchStartY = 0;
+	let dragX = 0;
+	let dragging = false;
+	let sliding = false;
+
+	modal.addEventListener(
+		"touchstart",
+		(e) => {
+			if (images.length < 2 || sliding) return;
+			touchStartX = e.touches[0].clientX;
+			touchStartY = e.touches[0].clientY;
+			dragX = 0;
+			dragging = true;
+		},
+		{ passive: true }
+	);
+
+	modal.addEventListener(
+		"touchmove",
+		(e) => {
+			if (!dragging) return;
+			const deltaX = e.touches[0].clientX - touchStartX;
+			const deltaY = e.touches[0].clientY - touchStartY;
+
+			// A mostly vertical move is not a swipe
+			if (dragX === 0 && Math.abs(deltaY) > Math.abs(deltaX)) return;
+
+			dragX = deltaX;
+			modalImg.style.transform = `translateX(${dragX}px)`;
+		},
+		{ passive: true }
+	);
+
+	modal.addEventListener("touchend", () => {
+		if (!dragging) return;
+		dragging = false;
+
+		if (Math.abs(dragX) > SWIPE_DISTANCE) {
+			slideBy(dragX < 0 ? 1 : -1, dragX);
+		} else if (dragX !== 0) {
+			moveImage(dragX, 0).then(resetImagePosition);
+		}
+	});
+
+	modal.addEventListener("touchcancel", () => {
+		dragging = false;
+		resetImagePosition();
+	});
+
+	// Slides the current image out and the next (step 1) or previous (step -1) image in.
+	// fromX is where a swipe left the image. Without motion, the image just changes.
+	async function slideBy(step, fromX = 0) {
+		if (sliding || images.length < 2) return;
+		sliding = true;
+
+		if (reduceMotion.matches) {
+			showImage(currentIndex + step);
+		} else {
+			const outX = step > 0 ? -window.innerWidth : window.innerWidth;
+			await moveImage(fromX, outX);
+			showImage(currentIndex + step);
+			try {
+				await modalImg.decode();
+			} catch {
+				// Show it anyway if the image cannot be decoded
+			}
+			await moveImage(-outX, 0);
+		}
+
+		resetImagePosition();
+		sliding = false;
+	}
+
+	function moveImage(fromX, toX) {
+		modalImg.style.transform = "";
+		return modalImg.animate(
+			[{ transform: `translateX(${fromX}px)` }, { transform: `translateX(${toX}px)` }],
+			{ duration: SLIDE_MS, easing: "ease-out", fill: "forwards" }
+		).finished;
+	}
+
+	function resetImagePosition() {
+		modalImg.getAnimations().forEach((animation) => animation.cancel());
+		modalImg.style.transform = "";
+	}
 
 	// Close modal when clicking outside the image and the buttons
 	modal.addEventListener("click", (e) => {
@@ -40,9 +132,9 @@ export function setupImageModal() {
 		if (e.key === "Escape") {
 			closeModal();
 		} else if (e.key === "ArrowLeft") {
-			showImage(currentIndex - 1);
+			slideBy(-1);
 		} else if (e.key === "ArrowRight") {
-			showImage(currentIndex + 1);
+			slideBy(1);
 		}
 	});
 
@@ -76,6 +168,8 @@ export function setupImageModal() {
 	}
 
 	function closeModal() {
+		dragging = false;
+		resetImagePosition();
 		modal.classList.remove("visible");
 		modal.classList.add("hidden");
 		document.body.style.overflow = "";

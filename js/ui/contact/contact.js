@@ -106,8 +106,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Check each validation rule
     validationRules.forEach((rule) => {
-      if (formData[rule.field].length <= rule.minLength) {
-        showError(rule.errorId, rule.message);
+      const length = formData[rule.field].length;
+      if (length <= rule.minLength) {
+        // Tell the visitor how many characters are still missing
+        const missing = rule.minLength + 1 - length;
+        const unit = missing === 1 ? "character" : "characters";
+        showError(rule.errorId, `${rule.message} ${missing} more ${unit} needed.`);
         isValid = false;
       }
     });
