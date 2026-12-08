@@ -4,7 +4,7 @@ input {
     font-family: "Courier Prime", monospace;
     font-weight: 700;
     border: none;
-    border-bottom: 2px solid fuchsia;
+    border-bottom: 2px solid var(--accent-color);
     background-color: transparent;
     line-height: 2;
     font-size: large;
@@ -28,7 +28,7 @@ textarea {
     border-top-right-radius: 15px 225px;
     border-bottom-right-radius: 225px 15px;
     border-bottom-left-radius: 15px 255px;
-    border: solid 2px fuchsia;
+    border: solid 2px var(--accent-color);
 }
 
 textarea {
@@ -53,7 +53,7 @@ button[type=submit] {
     background-image: url(../images/icons/paper-plane-regular_white.svg);
     background-size: calc(10%);
     background-position: .5rem center;
-    background-color: fuchsia;
+    background-color: var(--accent-color);
     max-width: 100%;
     transition: transform 0.3s ease-in-out;
     transform: scale(1);

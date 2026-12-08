@@ -3,7 +3,7 @@ input {
     font-family: "Courier Prime", monospace;
     font-weight: 700;
     border: none;
-    border-bottom: 2px solid fuchsia;
+    border-bottom: 2px solid var(--accent-color);
     background-color: transparent;
     line-height: 2;
     font-size: large;
@@ -27,7 +27,7 @@ textarea {
     border-top-right-radius: 15px 225px;
     border-bottom-right-radius: 225px 15px;
     border-bottom-left-radius: 15px 255px;
-    border: solid 2px fuchsia;
+    border: solid 2px var(--accent-color);
 }
 
 textarea {
@@ -70,7 +70,7 @@ button:focus-visible {
 /* Error messages: dark red with a warning sign, so they stand out from the pink design */
 #contactForm .error {
     display: block;
-    color: #b00020;
+    color: var(--error-color);
     font-weight: 700;
 }
 
@@ -79,7 +79,7 @@ button:focus-visible {
 }
 
 #contactForm [aria-invalid="true"] {
-    border-color: #b00020;
+    border-color: var(--error-color);
 }
 
 #formMessage {
@@ -88,15 +88,15 @@ button:focus-visible {
 }
 
 #formMessage.success {
-    color: #1b5e20;
+    color: var(--success-color);
 }
 
 #formMessage.failure {
-    color: #b00020;
+    color: var(--error-color);
 }
 
 button {
-    background-color: fuchsia;
+    background-color: var(--accent-color);
     transition: transform 0.3s ease-in-out;
     transform: scale(1);
     color: #fff;

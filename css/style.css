@@ -1,4 +1,5 @@
 /* IMPORT*/
+@import url(./variables.css);
 @import url(./loader.css);
 @import url(./slider.css);
 @import url(./modal.css);
@@ -17,20 +18,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-:root {
-    --menu-bg: #ffffff;
-    --secondaryColor: #e2520f;
-    --bg-color: #fffff4;
-    --margin-line-color: #ec7063;
-    --ruling-line-color: #85c1e93a;
-    --main-bg: #fff;
-    --comment-bg: #ffff88;
-    --auto-grid-min-size: 16rem;
-    --accent-color: fuchsia;
-
-
 }
 
 html {
@@ -384,7 +371,7 @@ header {
     border-bottom-right-radius: 225px 15px;
     border-bottom-left-radius: 15px 255px;
 
-    border: solid 2px fuchsia;
+    border: solid 2px var(--accent-color);
     padding: 1rem;
     ;
 }
