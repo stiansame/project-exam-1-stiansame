@@ -68,7 +68,9 @@ export function setupImageModal() {
 		currentIndex = (index + images.length) % images.length;
 		const image = images[currentIndex];
 
-		modalImg.src = image.currentSrc || image.src;
+		// src is the full-size file. currentSrc would be the small srcset version
+		// the browser picked for the thumbnail (WordPress uses sizes="auto").
+		modalImg.src = image.src;
 		modalImg.alt = image.alt || "Full size image";
 		counter.textContent = `${currentIndex + 1} / ${images.length}`;
 	}
