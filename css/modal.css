@@ -73,10 +73,18 @@
     display: none;
 }
 
+/* On small screens the buttons sit on top of the image, at its vertical middle */
 @media screen and (max-width: 600px) {
+    .modal-content img {
+        max-width: 90vw;
+    }
+
     .modal-nav {
         position: absolute;
-        bottom: 1.5rem;
+        top: calc(50% - 0.8rem); /* the image's middle, above the counter */
+        translate: 0 -50%;
+        margin: 0;
+        z-index: 1;
     }
 
     .modal-prev {

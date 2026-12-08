@@ -1,6 +1,6 @@
 /**
  * Opens the post images in a modal. With more than one image, the reader can
- * step between them with the ‹ › buttons or the arrow keys without closing the modal.
+ * step between them with the ‹ › buttons, the arrow keys or a swipe, without closing the modal.
  */
 export function setupImageModal() {
 	const postContainer = document.querySelector(".blog");
@@ -25,6 +25,32 @@ export function setupImageModal() {
 
 	prevButton.addEventListener("click", () => showImage(currentIndex - 1));
 	nextButton.addEventListener("click", () => showImage(currentIndex + 1));
+
+	// Swipe left for the next image and right for the previous one
+	const SWIPE_DISTANCE = 50;
+	let touchStartX = 0;
+	let touchStartY = 0;
+
+	modal.addEventListener(
+		"touchstart",
+		(e) => {
+			touchStartX = e.changedTouches[0].clientX;
+			touchStartY = e.changedTouches[0].clientY;
+		},
+		{ passive: true }
+	);
+
+	modal.addEventListener("touchend", (e) => {
+		if (images.length < 2) return;
+
+		const deltaX = e.changedTouches[0].clientX - touchStartX;
+		const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+		// Only a mostly horizontal swipe counts, so a tap still works
+		if (Math.abs(deltaX) > SWIPE_DISTANCE && Math.abs(deltaX) > Math.abs(deltaY)) {
+			showImage(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+		}
+	});
 
 	// Close modal when clicking outside the image and the buttons
 	modal.addEventListener("click", (e) => {
