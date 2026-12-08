@@ -1,4 +1,5 @@
 import { getBlogListContainer } from "../../constants/containers.js";
+import { readingTime } from "../../utils/readingTime.js";
 
 export function createPosts(
   posts,
@@ -76,15 +77,28 @@ export function createPosts(
     const avatar = document.createElement("img");
     avatar.className = "bloglistAvatar";
     avatar.src = blog._embedded.author[0].avatar_urls[24];
+    avatar.alt = "";
 
     const authorName = document.createElement("b");
     authorName.textContent = blog._embedded.author[0].name;
 
     const dateDiv = document.createElement("div");
+    dateDiv.className = "postDate";
     dateDiv.textContent = formatDate;
+
+    const readTime = document.createElement("span");
+    readTime.className = "readingTime";
+    readTime.textContent = `${readingTime(blog.content?.rendered)} min read`;
+
+    const separator = document.createElement("span");
+    separator.className = "metaSep";
+    separator.setAttribute("aria-hidden", "true");
+    separator.textContent = "|";
 
     authorDiv.appendChild(avatar);
     authorDiv.appendChild(authorName);
+    authorDiv.appendChild(separator);
+    dateDiv.appendChild(readTime);
     authorDiv.appendChild(dateDiv);
 
     shortBlog.appendChild(authorDiv);

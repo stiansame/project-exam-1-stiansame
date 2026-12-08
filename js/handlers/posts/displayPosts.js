@@ -14,8 +14,12 @@ let offset = 0;
 const limit = 10;
 
 export async function displayPosts(isInitialLoad = false) {
-  const posts = await fetchPosts(offset, limit);
+  // script.js also runs on the post page, which has no blog list.
+  // Stop before fetching, so we skip the request and the null container error.
   const container = getBlogListContainer();
+  if (!container) return;
+
+  const posts = await fetchPosts(offset, limit);
 
   if (posts?.length) {
     createPosts(posts, container, !isInitialLoad);

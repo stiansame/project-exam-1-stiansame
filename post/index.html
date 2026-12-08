@@ -7,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/2072bb14b3.js" crossorigin="anonymous"></script>
     <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/notebook.css" rel="stylesheet">
+    <link href="../css/post.css" rel="stylesheet">
     <title>Beer, Bikes and Boobs</title>
     <meta name="description" content="Like the title says - just a blog about bikes and beers, and the occasional boob!">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -151,10 +153,13 @@
     <a class="to-top" href="#" aria-label="Back to top"><i aria-hidden="true" class="fa-solid fa-up-long" style="color: #ffffff"></i></a>
 
     <!--MODAL HERE-->
-    <div id="imageModal" class="modal hidden">
+    <div id="imageModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button type="button" class="modal-nav modal-prev" aria-label="Previous image">&#8249;</button>
         <div class="modal-content">
             <img id="modalImage" src="" alt="Full size image">
+            <p class="modal-counter" aria-live="polite"></p>
         </div>
+        <button type="button" class="modal-nav modal-next" aria-label="Next image">&#8250;</button>
     </div>
 
 </body>

@@ -1,0 +1,77 @@
+/* Single post page: notebook rhythm and gallery layout. The tape and polaroid looks are in notebook.css.
+   One line unit (--line) drives line-height, ruling and vertical spacing, so the text sits on the ruled lines. */
+
+.blog {
+    --line: 1.5rem;
+    line-height: var(--line);
+    background-size: 100% var(--line);
+    background-position: 0 var(--ruling-offset, 1.05rem);
+    padding-top: calc(var(--line) * 2);
+    padding-bottom: var(--line);
+
+    h2 {
+        order: 1;
+        font-size: 2.6rem;
+        line-height: calc(var(--line) * 2);
+        padding: 0;
+    }
+
+    .blogAuthor {
+        order: 2;
+        min-height: var(--line);
+        margin-bottom: var(--line);
+        row-gap: 0; /* a wrapped meta line takes whole lines */
+    }
+
+    .postContent {
+        order: 3;
+    }
+
+    .postContent p,
+    .postContent ul,
+    .postContent ol,
+    .postContent h1,
+    .postContent h3,
+    .postContent h4 {
+        margin: 0;
+        padding-bottom: var(--line);
+        font-size: 1rem;
+        line-height: var(--line);
+    }
+
+    .postContent li {
+        padding-bottom: 0;
+    }
+
+    .avatar {
+        max-height: var(--line);
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .blog {
+        background-size: 100% 100%, 100% var(--line);
+        background-position: 0 0, 0 var(--ruling-offset, 1.05rem);
+    }
+}
+
+/* Gallery grid. The block height is rounded up to whole lines in JS (snapToRuling), so the text after it stays on the lines. */
+.blog .imageContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1.6rem 1.2rem;
+    padding: 1.5rem 0.5rem 0;
+    margin-bottom: var(--line);
+}
+
+@media screen and (max-width: 899px) {
+    .blog .imageContainer {
+        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+        gap: 1.4rem 1rem;
+    }
+}
+
+.blog .wp-block-image img {
+    display: block;
+    aspect-ratio: 1 / 1;
+}
