@@ -23,11 +23,11 @@ export function buildCommentHTML(comment, postId) {
 export function createReplyForm(postId, parentCommentId) {
   return `
     <form class="reply-form" data-post-id="${postId}" data-parent-id="${parentCommentId}">
-      <input type="text" name="author_name" placeholder="Your Name" required>
-      <input type="email" name="author_email" placeholder="Your Email" required>
-      <textarea name="content" placeholder="Your Reply" required></textarea>
-      <button type="submit"><i class="fa-regular fa-paper-plane"></i></button>
-      <button type="button" class="cancel-reply"><i class="fa-solid fa-xmark"></i></button>
+      <input type="text" name="author_name" placeholder="Your Name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="author_email" placeholder="Your Email" aria-label="Your email" autocomplete="email" required>
+      <textarea name="content" placeholder="Your Reply" aria-label="Your reply" required></textarea>
+      <button type="submit" aria-label="Post reply"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></button>
+      <button type="button" class="cancel-reply" aria-label="Cancel reply"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </form>
   `;
 }
