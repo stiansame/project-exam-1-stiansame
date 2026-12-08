@@ -216,8 +216,9 @@ nav .nav-item:hover {
 }
 
 .logo img {
+    /* A fixed height keeps the header the same size before and after the logo loads */
     width: auto;
-    height: auto;
+    height: 8rem;
     max-height: 8rem;
     min-height: 3rem;
     border-radius: 50%;
