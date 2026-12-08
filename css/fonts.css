@@ -114,7 +114,7 @@ a {
 a:hover {
     font-style: italic;
     font-weight: bolder;
-    color: fuchsia;
+    color: var(--accent-color);
 }
 
 .content a {

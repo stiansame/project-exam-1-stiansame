@@ -1,0 +1,17 @@
+/* Shared colours and sizes. Imported first in style.css, so every stylesheet can use them. */
+
+:root {
+    --menu-bg: #ffffff;
+    --secondaryColor: #e2520f;
+    --bg-color: #fffff4;
+    --margin-line-color: #ec7063;
+    --ruling-line-color: #85c1e93a;
+    --main-bg: #fff;
+    --comment-bg: #ffff88;
+    --auto-grid-min-size: 16rem;
+    --accent-color: fuchsia;
+
+    /* Feedback colours, contrast-checked against the light background */
+    --error-color: #b00020;
+    --success-color: #1b5e20;
+}
