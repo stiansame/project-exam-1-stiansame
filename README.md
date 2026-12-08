@@ -102,7 +102,7 @@ The examiner marked every requirement as achieved, and liked the theme with the 
 
 **Feedback:** Move the CSS variables into their own `variables.css`.
 
-**Solution:** All shared colours and sizes are in `css/variables.css`, imported first in `style.css`. The accent colour and the new error and success colours use the variables.
+**Solution:** All shared colours and sizes are in `css/variables.css`, loaded with its own link tag before the other stylesheets on every page. The accent colour and the new error and success colours use the variables.
 
 [Commit c8b9529](https://github.com/stiansame/project-exam-1-stiansame/commit/c8b9529)
 
